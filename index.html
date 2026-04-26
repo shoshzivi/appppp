@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Single‑File מוצר: משימות</title>
+    <style>
+      :root{
+        --bg: #0b1020;
+        --panel: rgba(255,255,255,.06);
+        --panel2: rgba(255,255,255,.085);
+        --border: rgba(255,255,255,.12);
+        --text: rgba(255,255,255,.92);
+        --muted: rgba(255,255,255,.65);
+        --danger: #ff5c7a;
+        --ok: #49d09b;
+        --accent: #7aa7ff;
+        --shadow: 0 20px 50px rgba(0,0,0,.45);
+        --r: 16px;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body{
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans Hebrew", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(1200px 700px at 70% 5%, rgba(122,167,255,.25), transparent 60%),
+          radial-gradient(900px 600px at 20% 20%, rgba(73,208,155,.18), transparent 55%),
+          radial-gradient(900px 600px at 60% 90%, rgba(255,92,122,.14), transparent 55%),
+          linear-gradient(180deg, #070a14, var(--bg));
+      }
+      .wrap{
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 28px 16px 40px;
+      }
+      header{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      .brand{
+        display: grid;
+        gap: 6px;
+      }
+      h1{
+        margin: 0;
+        font-size: 20px;
+        letter-spacing: .2px;
+      }
+      .sub{
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.4;
+      }
+      .kbd{
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--muted);
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .kbd span{
+        border: 1px solid var(--border);
+        background: rgba(255,255,255,.04);
+        padding: 2px 8px;
+        border-radius: 999px;
+      }
+      .grid{
+        display: grid;
+        grid-template-columns: 1.15fr .85fr;
+        gap: 14px;
+      }
+      @media (max-width: 860px){
+        .grid{ grid-template-columns: 1fr; }
+      }
+      .card{
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: var(--r);
+        box-shadow: var(--shadow);
+        overflow: clip;
+      }
+      .cardHd{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        padding: 14px 14px 10px;
+        border-bottom: 1px solid rgba(255,255,255,.07);
+      }
+      .cardHd strong{ font-size: 13px; color: rgba(255,255,255,.88); }
+      .cardBd{ padding: 14px; }
+      .row{
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+        align-items: end;
+      }
+      .field{
+        display: grid;
+        gap: 6px;
+      }
+      label{
+        font-size: 12px;
+        color: var(--muted);
+      }
+      input[type="text"], textarea, select{
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid rgba(255,255,255,.12);
+        background: rgba(0,0,0,.18);
+        color: var(--text);
+        outline: none;
+      }
+      textarea{ resize: vertical; min-height: 90px; }
+      input[type="text"]::placeholder, textarea::placeholder{ color: rgba(255,255,255,.45); }
+      input[type="text"]:focus, textarea:focus, select:focus{
+        border-color: rgba(122,167,255,.55);
+        box-shadow: 0 0 0 4px rgba(122,167,255,.12);
+      }
+      .btn{
+        appearance: none;
+        border: 1px solid rgba(255,255,255,.14);
+        background: rgba(255,255,255,.06);
+        color: var(--text);
+        padding: 10px 12px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 650;
+        letter-spacing: .2px;
+        transition: transform .05s ease, background .15s ease, border-color .15s ease;
+        user-select: none;
+      }
+      .btn:hover{ background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.20); }
+      .btn:active{ transform: translateY(1px); }
+      .btnPrimary{
+        background: linear-gradient(180deg, rgba(122,167,255,.24), rgba(122,167,255,.11));
+        border-color: rgba(122,167,255,.35);
+      }
+      .btnDanger{
+        background: linear-gradient(180deg, rgba(255,92,122,.22), rgba(255,92,122,.10));
+        border-color: rgba(255,92,122,.35);
+      }
+      .btnGhost{
+        background: transparent;
+        border-color: rgba(255,255,255,.10);
+      }
+      .btnSm{ padding: 7px 10px; border-radius: 10px; font-size: 12px; }
+      .toolbar{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .pill{
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255,255,255,.12);
+        background: rgba(0,0,0,.16);
+      }
+      .pill input{ border: none; background: transparent; padding: 0; }
+      .pill input:focus{ box-shadow: none; }
+      .muted{ color: var(--muted); }
+      .list{
+        display: grid;
+        gap: 10px;
+      }
+      .item{
+        border: 1px solid rgba(255,255,255,.10);
+        background: rgba(0,0,0,.14);
+        border-radius: 14px;
+        padding: 12px;
+        display: grid;
+        gap: 10px;
+      }
+      .itemTop{
+        display:flex;
+        align-items:flex-start;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .titleRow{
+        display:flex;
+        align-items:center;
+        gap: 10px;
+        min-width: 0;
+      }
+      .check{
+        width: 18px; height: 18px;
+        border-radius: 6px;
+        border: 1px solid rgba(255,255,255,.22);
+        display: grid;
+        place-items: center;
+        background: rgba(255,255,255,.04);
+        cursor: pointer;
+        flex: 0 0 auto;
+      }
+      .check[data-done="true"]{
+        border-color: rgba(73,208,155,.55);
+        background: rgba(73,208,155,.15);
+      }
+      .check svg{ width: 14px; height: 14px; opacity: .0; }
+      .check[data-done="true"] svg{ opacity: 1; }
+      .itemTitle{
+        font-weight: 750;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .itemTitle[data-done="true"]{
+        text-decoration: line-through;
+        opacity: .75;
+      }
+      .meta{
+        display:flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .tag{
+        border: 1px solid rgba(255,255,255,.14);
+        background: rgba(255,255,255,.05);
+        padding: 2px 8px;
+        border-radius: 999px;
+        color: rgba(255,255,255,.82);
+      }
+      .prio{ font-weight: 750; }
+      .prio[data-p="low"]{ color: rgba(255,255,255,.72); }
+      .prio[data-p="med"]{ color: rgba(122,167,255,.9); }
+      .prio[data-p="high"]{ color: rgba(255,92,122,.92); }
+      .itemBody{
+        color: rgba(255,255,255,.80);
+        line-height: 1.55;
+        font-size: 13px;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .actions{
+        display:flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .empty{
+        padding: 18px;
+        border-radius: 14px;
+        border: 1px dashed rgba(255,255,255,.14);
+        color: var(--muted);
+        background: rgba(0,0,0,.10);
+        line-height: 1.6;
+        font-size: 13px;
+      }
+      .stats{
+        display:grid;
+        gap: 10px;
+      }
+      .stat{
+        border: 1px solid rgba(255,255,255,.10);
+        background: rgba(0,0,0,.14);
+        border-radius: 14px;
+        padding: 12px;
+        display:flex;
+        align-items:center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .stat strong{ font-size: 13px; }
+      .stat .num{
+        font-variant-numeric: tabular-nums;
+        font-weight: 800;
+        letter-spacing: .2px;
+      }
+      .footer{
+        margin-top: 14px;
+        color: rgba(255,255,255,.55);
+        font-size: 12px;
+        line-height: 1.6;
+        text-align: center;
+      }
+      .toast{
+        position: fixed;
+        bottom: 14px;
+        left: 14px;
+        right: 14px;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+      }
+      .toast > div{
+        pointer-events: auto;
+        max-width: 540px;
+        width: 100%;
+        border-radius: 14px;
+        border: 1px solid rgba(255,255,255,.14);
+        background: rgba(10,14,28,.78);
+        backdrop-filter: blur(10px);
+        box-shadow: var(--shadow);
+        padding: 10px 12px;
+        display:flex;
+        align-items:center;
+        justify-content: space-between;
+        gap: 10px;
+        transform: translateY(12px);
+        opacity: 0;
+        transition: transform .18s ease, opacity .18s ease;
+      }
+      .toast[data-show="true"] > div{
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .toastMsg{ font-size: 13px; color: rgba(255,255,255,.86); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <h1>מוצר בקובץ אחד: מנהל משימות</h1>
+          <div class="sub">הכול נשמר אוטומטית בדפדפן (ללא שרת). תתחיל קטן, תוסיף פיצ’רים, ותלמד את הזרימה.</div>
+        </div>
+        <div class="kbd" aria-label="קיצורי מקלדת">
+          <span>Enter</span> הוסף/שמור
+          <span>Esc</span> בטל עריכה
+        </div>
+      </header>
+
+      <div class="grid">
+        <section class="card" aria-label="רשימת משימות">
+          <div class="cardHd">
+            <strong>משימות</strong>
+            <div class="toolbar">
+              <div class="pill" title="חיפוש לפי כותרת/תוכן/תג">
+                <span class="muted">חיפוש</span>
+                <input id="q" type="text" placeholder="לדוגמה: לימוד, #עבודה, דחוף" autocomplete="off" />
+              </div>
+              <select id="filter" class="btn btnSm btnGhost" title="סינון">
+                <option value="all">הכול</option>
+                <option value="open">פתוחות</option>
+                <option value="done">בוצעו</option>
+              </select>
+            </div>
+          </div>
+          <div class="cardBd">
+            <div class="list" id="list" aria-live="polite"></div>
+            <div id="empty" class="empty" hidden>
+              אין עדיין משימות. כתוב למטה כותרת + תוכן, בחר עדיפות/תג, ולחץ “הוסף”.
+              <div style="margin-top:10px; color: rgba(255,255,255,.55);">
+                טיפ: כתיבת תג מתחילה ב־# (למשל <span class="tag">#לימוד</span>).
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="card" aria-label="יצירה וסטטיסטיקה">
+          <div class="cardHd">
+            <strong id="formTitle">הוספת משימה</strong>
+            <button id="resetAll" class="btn btnSm btnDanger" title="מוחק הכל מהדפדפן">איפוס</button>
+          </div>
+          <div class="cardBd">
+            <form id="form">
+              <div class="field">
+                <label for="title">כותרת</label>
+                <input id="title" type="text" placeholder="למשל: לבנות מוצר קטן בקובץ אחד" required />
+              </div>
+              <div class="field" style="margin-top:10px;">
+                <label for="body">תוכן</label>
+                <textarea id="body" placeholder="מה בדיוק צריך לעשות? מה הקריטריון לסיום?"></textarea>
+              </div>
+              <div class="row" style="margin-top:10px;">
+                <div class="field">
+                  <label for="tag">תג (אופציונלי)</label>
+                  <input id="tag" type="text" placeholder="#לימוד" />
+                </div>
+                <div class="field">
+                  <label for="prio">עדיפות</label>
+                  <select id="prio">
+                    <option value="low">נמוכה</option>
+                    <option value="med" selected>בינונית</option>
+                    <option value="high">גבוהה</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row" style="margin-top:12px; grid-template-columns: 1fr 1fr;">
+                <button id="submit" class="btn btnPrimary" type="submit">הוסף</button>
+                <button id="cancelEdit" class="btn btnGhost" type="button" hidden>בטל עריכה</button>
+              </div>
+            </form>
+
+            <div class="stats" style="margin-top:14px;">
+              <div class="stat">
+                <strong>פתוחות</strong>
+                <div class="num" id="openCount">0</div>
+              </div>
+              <div class="stat">
+                <strong>בוצעו</strong>
+                <div class="num" id="doneCount">0</div>
+              </div>
+              <div class="stat">
+                <strong>סה״כ</strong>
+                <div class="num" id="totalCount">0</div>
+              </div>
+            </div>
+
+            <div class="footer">
+              הקוד כולו בקובץ אחד (`index.html`).<br />
+              תרגיל המשך: הוסף דדליין, מיון, ואקספורט/אימפורט JSON.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" data-show="false" aria-live="assertive" aria-atomic="true">
+      <div>
+        <div class="toastMsg" id="toastMsg">נשמר</div>
+        <button class="btn btnSm btnGhost" id="toastClose" type="button">סגור</button>
+      </div>
+    </div>
+
+    <script>
+      const STORAGE_KEY = "single-file-product.tasks.v1";
+
+      /** @typedef {{id:string, title:string, body:string, tag:string|null, prio:'low'|'med'|'high', done:boolean, createdAt:number, updatedAt:number}} Task */
+
+      const $ = (sel) => document.querySelector(sel);
+      const elList = $("#list");
+      const elEmpty = $("#empty");
+      const elQ = $("#q");
+      const elFilter = $("#filter");
+      const elForm = $("#form");
+      const elFormTitle = $("#formTitle");
+      const elTitle = $("#title");
+      const elBody = $("#body");
+      const elTag = $("#tag");
+      const elPrio = $("#prio");
+      const elSubmit = $("#submit");
+      const elCancelEdit = $("#cancelEdit");
+      const elResetAll = $("#resetAll");
+      const elOpenCount = $("#openCount");
+      const elDoneCount = $("#doneCount");
+      const elTotalCount = $("#totalCount");
+      const elToast = $("#toast");
+      const elToastMsg = $("#toastMsg");
+      const elToastClose = $("#toastClose");
+
+      /** @type {Task[]} */
+      let tasks = [];
+      /** @type {string|null} */
+      let editingId = null;
+      let toastTimer = null;
+
+      function uid() {
+        return Math.random().toString(16).slice(2) + Date.now().toString(16);
+      }
+
+      function now() { return Date.now(); }
+
+      function normalizeTag(raw) {
+        const t = (raw || "").trim();
+        if (!t) return null;
+        return t.startsWith("#") ? t : ("#" + t);
+      }
+
+      function load() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed
+            .filter(Boolean)
+            .map((x) => ({
+              id: String(x.id || uid()),
+              title: String(x.title || ""),
+              body: String(x.body || ""),
+              tag: x.tag ? String(x.tag) : null,
+              prio: (x.prio === "low" || x.prio === "med" || x.prio === "high") ? x.prio : "med",
+              done: Boolean(x.done),
+              createdAt: Number(x.createdAt || now()),
+              updatedAt: Number(x.updatedAt || now()),
+            }))
+            .filter((t) => t.title.trim().length > 0);
+        } catch {
+          return [];
+        }
+      }
+
+      function save() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+      }
+
+      function fmtTime(ts) {
+        const d = new Date(ts);
+        // Intl can fail in some edge cases; keep it simple.
+        return d.toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short" });
+      }
+
+      function showToast(msg) {
+        elToastMsg.textContent = msg;
+        elToast.dataset.show = "true";
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { elToast.dataset.show = "false"; }, 1700);
+      }
+
+      function matchesQuery(t, q) {
+        if (!q) return true;
+        const s = q.toLowerCase();
+        const inText = (t.title + "\n" + t.body).toLowerCase().includes(s);
+        const inTag = (t.tag || "").toLowerCase().includes(s);
+        return inText || inTag;
+      }
+
+      function matchesFilter(t, filter) {
+        if (filter === "open") return !t.done;
+        if (filter === "done") return t.done;
+        return true;
+      }
+
+      function render() {
+        const q = elQ.value.trim();
+        const filter = elFilter.value;
+
+        const visible = tasks
+          .slice()
+          .sort((a, b) => {
+            // open first, then updated desc
+            if (a.done !== b.done) return a.done ? 1 : -1;
+            return b.updatedAt - a.updatedAt;
+          })
+          .filter((t) => matchesFilter(t, filter))
+          .filter((t) => matchesQuery(t, q));
+
+        elList.innerHTML = "";
+        elEmpty.hidden = tasks.length !== 0;
+
+        for (const t of visible) {
+          const item = document.createElement("div");
+          item.className = "item";
+          item.dataset.id = t.id;
+
+          const top = document.createElement("div");
+          top.className = "itemTop";
+
+          const left = document.createElement("div");
+          left.style.minWidth = "0";
+
+          const titleRow = document.createElement("div");
+          titleRow.className = "titleRow";
+
+          const check = document.createElement("div");
+          check.className = "check";
+          check.dataset.done = String(t.done);
+          check.title = t.done ? "סמן כלא בוצע" : "סמן כבוצע";
+          check.innerHTML = `
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          `;
+          check.addEventListener("click", () => toggleDone(t.id));
+
+          const title = document.createElement("div");
+          title.className = "itemTitle";
+          title.dataset.done = String(t.done);
+          title.textContent = t.title;
+
+          titleRow.append(check, title);
+
+          const meta = document.createElement("div");
+          meta.className = "meta";
+          const pr = document.createElement("span");
+          pr.className = "prio";
+          pr.dataset.p = t.prio;
+          pr.textContent = t.prio === "high" ? "גבוהה" : (t.prio === "low" ? "נמוכה" : "בינונית");
+          meta.append("עודכן: " + fmtTime(t.updatedAt), " · ", pr);
+          if (t.tag) {
+            const tag = document.createElement("span");
+            tag.className = "tag";
+            tag.textContent = t.tag;
+            meta.append(" · ", tag);
+          }
+
+          left.append(titleRow, meta);
+
+          const right = document.createElement("div");
+          right.className = "actions";
+
+          const btnEdit = document.createElement("button");
+          btnEdit.type = "button";
+          btnEdit.className = "btn btnSm";
+          btnEdit.textContent = "ערוך";
+          btnEdit.addEventListener("click", () => startEdit(t.id));
+
+          const btnDup = document.createElement("button");
+          btnDup.type = "button";
+          btnDup.className = "btn btnSm btnGhost";
+          btnDup.textContent = "שכפל";
+          btnDup.addEventListener("click", () => duplicateTask(t.id));
+
+          const btnDel = document.createElement("button");
+          btnDel.type = "button";
+          btnDel.className = "btn btnSm btnDanger";
+          btnDel.textContent = "מחק";
+          btnDel.addEventListener("click", () => removeTask(t.id));
+
+          right.append(btnEdit, btnDup, btnDel);
+          top.append(left, right);
+
+          const body = document.createElement("div");
+          body.className = "itemBody";
+          body.textContent = t.body || "—";
+
+          item.append(top, body);
+          elList.append(item);
+        }
+
+        const open = tasks.filter((t) => !t.done).length;
+        const done = tasks.filter((t) => t.done).length;
+        elOpenCount.textContent = String(open);
+        elDoneCount.textContent = String(done);
+        elTotalCount.textContent = String(tasks.length);
+      }
+
+      function resetForm() {
+        editingId = null;
+        elFormTitle.textContent = "הוספת משימה";
+        elSubmit.textContent = "הוסף";
+        elCancelEdit.hidden = true;
+        elTitle.value = "";
+        elBody.value = "";
+        elTag.value = "";
+        elPrio.value = "med";
+      }
+
+      function startEdit(id) {
+        const t = tasks.find((x) => x.id === id);
+        if (!t) return;
+        editingId = id;
+        elFormTitle.textContent = "עריכת משימה";
+        elSubmit.textContent = "שמור";
+        elCancelEdit.hidden = false;
+        elTitle.value = t.title;
+        elBody.value = t.body;
+        elTag.value = t.tag || "";
+        elPrio.value = t.prio;
+        elTitle.focus();
+      }
+
+      function upsertTask(payload) {
+        const ts = now();
+        if (editingId) {
+          const idx = tasks.findIndex((t) => t.id === editingId);
+          if (idx === -1) {
+            editingId = null;
+            return;
+          }
+          const prev = tasks[idx];
+          tasks[idx] = {
+            ...prev,
+            ...payload,
+            updatedAt: ts,
+          };
+          save();
+          showToast("נשמר");
+          resetForm();
+          render();
+          return;
+        }
+
+        tasks.unshift({
+          id: uid(),
+          title: payload.title,
+          body: payload.body,
+          tag: payload.tag,
+          prio: payload.prio,
+          done: false,
+          createdAt: ts,
+          updatedAt: ts,
+        });
+        save();
+        showToast("נוסף");
+        resetForm();
+        render();
+      }
+
+      function toggleDone(id) {
+        const t = tasks.find((x) => x.id === id);
+        if (!t) return;
+        t.done = !t.done;
+        t.updatedAt = now();
+        save();
+        showToast(t.done ? "סומן כבוצע" : "הוחזר לפתוח");
+        render();
+      }
+
+      function removeTask(id) {
+        const t = tasks.find((x) => x.id === id);
+        if (!t) return;
+        const ok = confirm(`למחוק את "${t.title}"?`);
+        if (!ok) return;
+        tasks = tasks.filter((x) => x.id !== id);
+        if (editingId === id) resetForm();
+        save();
+        showToast("נמחק");
+        render();
+      }
+
+      function duplicateTask(id) {
+        const t = tasks.find((x) => x.id === id);
+        if (!t) return;
+        const ts = now();
+        tasks.unshift({
+          ...t,
+          id: uid(),
+          title: t.title + " (שכפול)",
+          done: false,
+          createdAt: ts,
+          updatedAt: ts,
+        });
+        save();
+        showToast("שוכפל");
+        render();
+      }
+
+      function resetAll() {
+        if (tasks.length === 0) {
+          showToast("אין מה לאפס");
+          return;
+        }
+        const ok = confirm("זה ימחק את כל המשימות מהדפדפן. להמשיך?");
+        if (!ok) return;
+        tasks = [];
+        resetForm();
+        save();
+        showToast("אופס");
+        render();
+      }
+
+      // Events
+      elForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = elTitle.value.trim();
+        if (!title) return;
+        upsertTask({
+          title,
+          body: elBody.value.trim(),
+          tag: normalizeTag(elTag.value),
+          prio: elPrio.value,
+        });
+      });
+
+      elCancelEdit.addEventListener("click", resetForm);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && editingId) {
+          resetForm();
+          showToast("בוטל");
+        }
+      });
+
+      elQ.addEventListener("input", render);
+      elFilter.addEventListener("change", render);
+
+      elResetAll.addEventListener("click", resetAll);
+      elToastClose.addEventListener("click", () => { elToast.dataset.show = "false"; });
+
+      // Init
+      tasks = load();
+      render();
+    </script>
+  </body>
+</html>
